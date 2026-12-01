@@ -1,0 +1,303 @@
+/* Page CSS: only what sits inside a visual and the kit lacks (system.md), plus one --p-h per card group.
+   Tokens, grid, type, buttons, nav and footer all come from /assets/system.css and the kit. */
+
+/* ---------- app frame (sections-library.md, app-frame: the whole recipe) ---------- */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+.app .ui-win__crumb img.ui-brand { width: 14px; height: 14px; }
+/* a phone shows the code pane alone: its long lines wrap under their number instead of running off the edge */
+@media (max-width: 639px) { .app .ui-code__ln { white-space: pre-wrap; overflow-wrap: anywhere; } }
+
+/* ---------- AI page: the tools in the public notebooks, real marks on light tiles ---------- */
+.tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-5); }
+.tools li { display: grid; justify-items: start; gap: var(--s-2); }
+.tools .ic-tile { --tile: 56px; }
+.tools .ic-tile img { width: 60%; height: 60%; object-fit: contain; }
+
+/* ---------- process: the three windows the pinned frame changes between ---------- */
+.mo-pc__visual--lit { background: var(--p-surface) !important; }
+.pc-win { width: min(100%, 520px); background: #fbfaf8; color: #141212; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 24px 48px -24px rgb(0 0 0 / .6); font: 400 14px/1.45 var(--font-text); }
+.pc-win__bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #e6e2de;
+  font: 400 13px/1.2 var(--font-mono); color: #4a4542; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-win__dots { display: inline-flex; gap: 5px; flex: none; }
+.pc-win__dots i { width: 9px; height: 9px; border-radius: 50%; background: #d8d3ce; }
+.pc-win__table { list-style: none; margin: 0; padding: 8px 14px; }
+.pc-win__table li { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #efece8; font-family: var(--font-mono); font-size: 13px; }
+.pc-win__table li:last-child { border-bottom: 0; }
+.pc-win__table li.is-pair { background: #f6f2ee; margin-inline: -14px; padding-inline: 14px; }
+.pc-win__table li.is-mark { box-shadow: inset 3px 0 0 var(--p-accent); }
+.pc-win__note { padding: 10px 14px 14px; color: #3a3633; font-size: 13px; }
+.pc-win__code { margin: 0; padding: 14px; font: 400 13px/1.6 var(--font-mono); white-space: pre; overflow: hidden; color: #2b2826; background: #f3f0ec; }
+.pc-win__code .f { color: #1d5fa8; } .pc-win__code .n { color: #8a3b12; }
+.pc-win__folds { list-style: none; margin: 0; padding: 12px 14px 16px; display: grid; gap: 10px; }
+.pc-win__folds li { display: grid; grid-template-columns: 56px 1fr 72px; align-items: center; gap: 12px; font-size: 13px; }
+.pc-win__folds i { height: 8px; border-radius: 99px; background: #e6e2de; position: relative; overflow: hidden; }
+.pc-win__folds i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: #2b2826; border-radius: inherit; }
+.pc-win__folds b { font: 500 13px/1 var(--font-mono); text-align: right; }
+.pc-win__doc { padding: 16px 18px 20px; display: grid; gap: 8px; }
+.pc-win__doc h4 { margin: 0; font: 500 15px/1.3 var(--font-text); }
+.pc-win__doc .pc-win__p { color: #2b2826; }
+.pc-win__doc .pc-win__p + h4 { margin-top: 8px; }
+.pc-win__mark { text-decoration: underline; text-decoration-color: var(--p-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* under 1024 the steps stack with their windows: each window at its own height, never cropped to 4:3 */
+@media (max-width: 1023px) {
+  #process .mo-pc__visual.mo-pc__visual--lit { aspect-ratio: auto; max-height: none; }
+}
+
+/* system.css, nav at 639 and below: a name too long for the bar beside the main button goes to its mark. The
+   name stays for screen readers. */
+@media (max-width: 479px) {
+  .nav .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav .nav__logo img { width: 28px; height: 28px; }
+}
+
+
+/* the statement's line under the type is body text: the ink, not the grey (7:1) */
+#statement .mo-la__sub { color: var(--ink); }
+
+/* ---------- the lit sand ground behind a diagram panel (hero-collage.html) ---------- */
+.pc-ground { background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+    var(--ground-bg); }
+.pc-ground .dg { --dg-ink: #2a2622; --dg-muted: #5a524a; --dg-node: #f6f1ea; }
+
+/* ---------- Hairline figures (hairline/*.js): the brand's palette on the drawing. Plates are filled with
+   --hairline-plate, so it is the ground the figure sits on; the one bright stroke is the logo's red ---------- */
+.hl { position: relative; min-width: 0;
+  --hairline-plate: var(--p-bg); --hairline-hi: var(--p-accent); --hairline-stroke: 1.1;
+  --hairline-edge: #8d8986; --hairline-mid: #4d4a48; --hairline-lo: #2c2a29; }
+.hl { display: flex; flex-direction: column; }
+.hl__box { position: relative; flex: 1 1 0; min-height: 0; container-type: size; overflow: clip; }
+.hl__stage { position: absolute; left: 50%; top: 50%; width: calc(min(100cqw, 125cqh) * var(--hl-zoom, 1)); aspect-ratio: 5 / 4;
+  transform: translate(-50%, -50%); touch-action: pan-y; }
+/* how far each place zooms past the viewBox's empty margins */
+.hl--float { --hl-zoom: 1.25; }
+.hl--card { --hl-zoom: 1.2; }
+.hl--mini { --hl-zoom: 1.3; }
+.hl-plate[data-hl-slot="cabinet"] { --hl-zoom: 1.15; }
+.hl-plate[data-hl-slot="forklift"] { --hl-zoom: 1.12; }
+.hl-plate[data-hl-slot="phone"] { --hl-zoom: 1.45; }
+.hl-plate[data-hl-slot="fit"] { --hl-zoom: 1.2; }
+.hero-hint { font: 400 var(--t-small)/1.5 var(--font-mono); color: var(--muted); }
+
+/* a plate: the drawing framed, a mono bar with its title and live read-out; in a hero it fills the visual's height */
+.hl-plate { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--p-bg); overflow: hidden; }
+.hl-plate__bar { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding: 16px 20px 0;
+  font: 400 13px/1.4 var(--font-mono); letter-spacing: .01em; color: var(--muted); }
+.hl-plate__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hl-plate__read { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.hero-visual > .hl-plate { height: 100%; }
+.nb-in { color: var(--accent); }
+
+/* ---------- home hero: the words, a legend of the four layers lit from the figure's read-out, the Stack ---------- */
+.stack-hero__art { display: grid; }
+.stack-hero__art > .hl { height: 100%; }
+.stack-legend { list-style: none; margin: var(--s-7) 0 0; padding: 0; border-top: 1px solid var(--line); max-width: 26rem; }
+.stack-legend li { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: 9px 0; border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: var(--t-small); transition: color 260ms cubic-bezier(.5, 0, .1, 1); }
+.stack-legend__n { font: 500 13px/1.6 var(--font-mono); }
+.stack-hero:not(:has([data-hl-active]:not([data-hl-active="rest"]))) li[data-k="app"],
+.stack-hero:has([data-hl-active="app"]) li[data-k="app"],
+.stack-hero:has([data-hl-active="erp"]) li[data-k="erp"],
+.stack-hero:has([data-hl-active="ai model"]) li[data-k="ai model"],
+.stack-hero:has([data-hl-active="data"]) li[data-k="data"] { color: var(--ink); }
+.stack-hero:not(:has([data-hl-active]:not([data-hl-active="rest"]))) li[data-k="app"] .stack-legend__n,
+.stack-hero:has([data-hl-active="app"]) li[data-k="app"] .stack-legend__n,
+.stack-hero:has([data-hl-active="erp"]) li[data-k="erp"] .stack-legend__n,
+.stack-hero:has([data-hl-active="ai model"]) li[data-k="ai model"] .stack-legend__n,
+.stack-hero:has([data-hl-active="data"]) li[data-k="data"] .stack-legend__n { color: var(--accent); }
+@media (min-width: 1024px) { .stack-hero .stack-legend { margin-top: auto; } }
+@media (max-width: 1023px) { .stack-legend { display: none; } }
+
+/* ---------- service heroes: words beside a plate ('right', 'left') or under a headline across ('banner') ---------- */
+@media (min-width: 1024px) {
+  /* every split on a page shares one line: the right column starts at the 7th column (k 6), as the steps and questions do */
+  .plate-hero__text { grid-column: 1 / span 5; }
+  .plate-hero__art { grid-column: 7 / -1; }
+  .plate-hero__text > .nb-stats { margin-top: auto; }
+}
+.nb-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin: var(--s-7) 0 0; padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.nb-stats div { display: grid; gap: 4px; align-content: start; }
+.nb-stats dt { font-size: var(--t-small); color: var(--muted); order: 2; }
+.nb-stats dd { margin: 0; font: 500 var(--t-stat)/1.1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+.banner-hero { height: 100%; display: flex; flex-direction: column; gap: var(--s-6); }
+.banner-hero__h1 { margin: 0; max-width: 18ch; }
+.banner-hero__row { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+.banner-hero__text { grid-column: 1 / span 5; align-self: start; }
+.banner-hero__art { grid-column: 7 / -1; min-height: 0; display: grid; }
+@media (min-width: 1024px) {
+  .hero--banner-flip .banner-hero__text { grid-column: 7 / -1; grid-row: 1; }
+  .hero--banner-flip .banner-hero__art { grid-column: 1 / span 6; grid-row: 1; }
+}
+@media (max-width: 1023px) {
+  .banner-hero { height: auto; }
+  .banner-hero__row { flex: none; display: flex; flex-direction: column; gap: var(--s-6); }
+  .banner-hero__art { flex: none; height: clamp(220px, 56vw, 440px); }
+}
+
+/* ---------- about hero: the words, then the four services' figures in a strip, each a link to its page ---------- */
+.about-hero { height: 100%; display: flex; flex-direction: column; gap: var(--s-7); }
+.about-hero__text h1 { max-width: 16ch; }
+.about-strip { list-style: none; margin: auto 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.about-strip__item { display: grid; gap: var(--s-2); padding: var(--s-2) var(--s-2) var(--s-4); border: 1px solid var(--line); border-radius: var(--r-lg);
+  color: var(--ink); text-decoration: none; background: var(--p-bg); transition: border-color 200ms ease; }
+.about-strip__item:hover { border-color: var(--line-strong); }
+.about-strip__item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.about-strip__name { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); padding-inline: var(--s-3); font-size: var(--t-small); }
+.hl--mini .hl__box { flex: none; aspect-ratio: 4 / 3; }
+@media (max-width: 1023px) { .about-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- home: four service cards, each with its figure on a dark panel ---------- */
+.svc-cards > .card { grid-column: 1 / -1; }
+@media (min-width: 640px) { .svc-cards > .card { grid-column: auto / span 6; } }
+@media (min-width: 1280px) { .svc-cards > .card { grid-column: auto / span 3; } }
+.svc-cards .panel { --p-h: 240px; }
+/* the card's panel is the drawing's own flat ground: the plates are filled with it, so no lit spot under them */
+#services .panel.hl-ground { --ground-bg: var(--p-bg); background: var(--p-bg); background-image: none; display: grid; }
+#services .panel.hl-ground::before { display: none; }
+.hl--card { height: 100%; }
+@media (max-width: 639px) { .svc-cards .panel { --p-h: 124px; } .svc-cards { row-gap: var(--s-5); } }
+
+/* ---------- steps: four numbered steps in the split's right column, what each hands over ---------- */
+.steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.steps__item { display: grid; grid-template-columns: 48px minmax(0, 1fr); padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+.steps__body { display: grid; gap: var(--s-2); }
+.steps__body h3, .steps__body p { margin: 0; }
+.steps__body h3 { font: 500 var(--t-lead)/1.4 var(--font-text); letter-spacing: 0; }   /* the FAQ's h3 size: one size per level */
+.steps__panel { --p-h: 200px; margin-top: var(--s-5); }
+@media (max-width: 639px) { .steps__panel { --p-h: 150px; } }
+.steps__n { font: 500 var(--t-small)/1.9 var(--font-mono); color: var(--accent); }
+.steps__out { color: var(--ink); }
+@media (max-width: 1023px) { .steps { margin-top: var(--s-6); } }
+
+/* ---------- what we build: six items with an icon tile each; on a service page, two columns beside the product's window ---------- */
+@media (max-width: 639px) { .build--two { grid-template-columns: minmax(0, 1fr); } }
+.build__panel { --p-h: 100%; min-height: 520px; align-self: stretch; }
+@media (max-width: 1023px) { .build__panel { margin-top: var(--s-7); min-height: 300px; } }
+.build__win { --ax: 32px; --ay: 32px; width: 600px; }
+.build__panel--dg { display: grid; align-content: center; }
+.steps__plan { --p-h: 400px; margin-top: var(--s-6); }
+.plan-fit { --ax: 32px; --fit-max: 360px; --ay: 44px; }
+/* a phone: two screens, the heading and the plan on the first, the four steps on the second */
+@media (max-width: 639px) {
+  #steps:has(.steps__plan) { --hm: 2; }
+  #steps:has(.steps__plan) > .wrap { display: flex; flex-direction: column; }
+  #steps:has(.steps__plan) .grid--top { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-7); }
+  .steps__plan { --p-h: 330px; }
+  .plan-fit { --ay: 24px; }
+}
+.ui-win__crumb img.ui-brand { width: 14px; height: 14px; }
+.build { list-style: none; margin: 0; padding: 0; row-gap: var(--s-7); }
+/* beside a picture: two columns under the h2 (after .build, so its margin wins) */
+.build.build--two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); margin-top: var(--s-6); }
+.build__item { display: grid; align-content: start; gap: var(--s-3); }
+.build__item h3, .build__item p { margin: 0; }
+.build__item h3 { font: 500 var(--t-lead)/1.4 var(--font-text); letter-spacing: 0; }   /* the h3 size of every page */
+/* beside a window: a smaller tile above each item, so three rows fit the screen */
+.build--two .build__ic { --tile: 40px; }
+.build--two .build__ic img { width: 20px; height: 20px; }
+.build__ic { --tile: 48px; }
+.build__ic img { width: 24px; height: 24px; }
+@media (min-width: 640px) and (max-width: 1023px) { .build__item { grid-column: auto / span 6; } }
+
+.about__lower { margin-top: var(--s-8); }
+/* ---------- about: the industries in a ruled grid, an icon each ---------- */
+.industries { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 1px solid var(--line); }
+.industries li { display: flex; align-items: center; gap: var(--s-3); min-height: 52px; border-bottom: 1px solid var(--line); font-size: var(--t-lead); }
+.industries .ic-tile { --tile: 36px; flex: none; } .industries img { width: 20px; height: 20px; }
+@media (max-width: 1023px) { .industries { margin-top: var(--s-6); } }
+@media (max-width: 479px) { .industries { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- contact: the form beside the words, on the raised surface (booking-form) ---------- */
+.contact .form { background: var(--card); border-radius: var(--r-lg); padding: 40px; align-self: start; }
+@media (max-width: 639px) { .contact .form { padding: 0; background: none; } }   /* a phone: the fields on the page margin */
+@media (max-width: 1023px) { .contact .form { margin-top: var(--s-7); } }
+.contact__else { margin-top: var(--s-6); }
+/* contact hero: a big ask on the left (liquid-type ripples it under the pointer), the brief's next steps on the right */
+.contact-hero__h1 { font-size: clamp(3.5rem, 8vw, 8rem); line-height: .95; letter-spacing: -0.04em; max-width: 7ch; }
+.contact-hero__art { --p-h: 100%; }
+.contact-fit { --ax: 32px; --fit-max: 440px; --ay: calc(50% - 150px); }
+.contact .socials-row { margin-top: var(--s-6); }
+
+/* ---------- footer: one screen with the close row (the kit's); the directory alone on the contact page ---------- */
+footer.closing.closing--links { height: auto; min-height: 0; }
+footer.closing.closing--links > .wrap { height: auto; }
+.closing__cta .section-head--split { align-items: end; }
+
+/* the FAQ's real marks: where else to reach the company */
+.socials-row { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--s-3); }
+
+
+/* a phone: what we build on the first screen, its window or diagram ending the second (exactly two screens, so
+   the next section never peeks into the second) */
+@media (max-width: 639px) {
+  #build:has(.build__panel) { --hm: 2; }
+  #build:has(.build__panel) > .wrap { display: flex; flex-direction: column; }
+  #build:has(.build__panel) .grid--top { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-7); }
+  #build .build__panel { margin-top: 0; flex: none; height: 340px; min-height: 0; }
+  #build .build__panel--dg { height: 360px; }
+}
+/* a held diagram is a still picture: it shows its frame at once, with no colour fade as it comes on screen */
+.dg[data-dg-still] :is(.dg-node, .dg-line, .dg-e, .dg-st, .dg-st svg) { transition: none; }
+
+/* statements (letters-assemble): from 640px two screens, the text pinned 14vh under the nav while the letters land
+   (the last lands as it pins) and for a screen after; a phone: as written, one screen */
+@media (min-width: 640px) {
+  main > .section.statement-pin { --h: 2; }
+  main > .section.statement-pin > .wrap.statement-pin__in {
+    position: sticky; top: var(--nav); flex: none; height: calc(100vh - var(--nav)); box-sizing: border-box;
+    padding-top: 14vh; display: flex; flex-direction: column; justify-content: flex-start;
+  }
+}
+
+/* social marks (Bootstrap Icons, currentColor): an outlined tile in the page's ink; the brand's colour fills it on hover */
+.social-tile { width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--r-md); color: var(--ink);
+  border: 1px solid var(--line-strong); transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+.social-tile:hover, .social-tile:focus-visible { color: #fff; border-color: transparent; }
+.social-tile--linkedin:hover, .social-tile--linkedin:focus-visible { background: #0a66c2; }
+.social-tile--instagram:hover, .social-tile--instagram:focus-visible { background: linear-gradient(45deg, #f09433, #e6683c 30%, #dc2743 55%, #cc2366 75%, #bc1888); }
+.social-tile--facebook:hover, .social-tile--facebook:focus-visible { background: #0866ff; }
+.footer__social { display: inline-flex; align-items: center; gap: 10px; }
+.footer__social .social-icon { opacity: .8; }
+
+/* the light/dark switch: a round outlined button in the nav; the sun shows in dark mode, the moon in light */
+.theme-switch { width: var(--btn-h, 44px); height: var(--btn-h, 44px); flex: none; display: grid; place-items: center; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; padding: 0;
+  transition: background-color 200ms ease, border-color 200ms ease; }
+.theme-switch:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); }
+.theme-switch svg { grid-area: 1 / 1; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  transition: opacity 250ms ease, transform 350ms cubic-bezier(.5, 0, .1, 1); }
+.theme-switch__moon { opacity: 0; transform: rotate(-60deg) scale(.6); }
+:root[data-theme="light"] .theme-switch__sun { opacity: 0; transform: rotate(60deg) scale(.6); }
+:root[data-theme="light"] .theme-switch__moon { opacity: 1; transform: none; }
+@media (max-width: 1023px) { .nav:not(.is-open) .nav__actions > .theme-switch.theme-switch { display: grid; } }
+/* the switch fades the page's colours instead of cutting them */
+.theme-fade, .theme-fade * { transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease, fill 400ms ease !important; }
+@media (prefers-reduced-motion: reduce) { .theme-fade, .theme-fade * { transition: none !important; } }
+
+/* light mode: the figures draw dark lines on the light plate */
+:root[data-theme="light"] .hl { --hairline-edge: #6f6b68; --hairline-mid: #b9b4af; --hairline-lo: #dedad5; }
+.faq .socials-row, #faq .socials-row { margin-top: var(--s-5); }
+/* the software page's statement (word-highlight), in the display face at h2 size */
+.statement-hl .mo-wh__text { max-width: 30ch; font: var(--display-weight) var(--t-h2)/1.2 var(--font-display); letter-spacing: -0.02em; margin: 0; }

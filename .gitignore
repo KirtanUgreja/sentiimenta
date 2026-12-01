@@ -22,3 +22,22 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.ssr
+
+# taste-skill: checker browsers and screenshots (the history files stay tracked)
+.taste-skill/chrome-*
+.taste-skill/shots
+.taste-skill/*.log
+.taste-skill/*.pid
+
+# generated from page.template.html by scripts/make-html.mjs
+/index.html
+/custom-software/
+/hardware/
+/apps/
+/ai-data/
+/about/
+/contact/
+
+# copied from hairline/ by scripts/make-html.mjs
+public/assets/hairline/

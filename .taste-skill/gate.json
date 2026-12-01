@@ -1,0 +1,347 @@
+{
+ "start": "2026-12-01T11:42:41.565Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-01T11:44:26.330Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-01T11:44:28.501Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://localhost:4173/ai-data/",
+  "root": null,
+  "kind": "software",
+  "category": "software, ERP, CRM, apps, app, hardware, devices, tablets, AI, data, project, machine learning, models, notebooks, Python",
+  "primary": "Start a project",
+  "rounds": 3,
+  "start": "2026-12-01T11:42:41.565Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "fp": "2345de965772aadf",
+ "page": "http://localhost:4173/ai-data/",
+ "found": {
+  "fails": [],
+  "warns": [
+   {
+    "check": "cut-text",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(9) > span.ui-avatar \"Md\"",
+    "msg": "cut 3px at the bottom by the overflow of section#projects > div.wrap > div.ui.app > div.app__pane.app__pane--list: a fragment run out through its panel's edge (and 2 more like it: \"Precision, recall and F1\", \"Queued\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(24) > span.c \"# accuracy 0.97 on 1,930 messages\"",
+    "msg": "cut 5px at the bottom by the overflow of section#projects > div.wrap > div.ui.app > div.app__pane.app__pane--open: a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#process \"How a data project runs Read and clean t\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#process > div.wrap.mo-pc__grid \"How a data project runs Read and clean t\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#process \"How a data project runs\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.app__pane.app__pane--open > div.ui.ui-panel > div.ui-code__hint > span:nth-of-type(2) \"Kept: the decision tree, 97.1% right on \"",
+    "msg": "18 lines of text in drawn mocks read under 4.5:1 (7 colour pairs), the worst \"Kept: the decision tree,\" in #171616 on #0c0b0b at 1.09:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--plate / section#projects",
+    "msg": "178px between these sections, -39% against the median 293px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#projects / section#build",
+    "msg": "186px between these sections, -37% against the median 293px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#build / section#process",
+    "msg": "467px between these sections, +59% against the median 293px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faq / footer#contact",
+    "msg": "433px between these sections, +48% against the median 293px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Start a project\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(9) > span.ui-win__who \"Write the report\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"Write the report\"): drawn at a fraction of #f4f1ee on #0c0b0b, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui.ui-panel > pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(23) \"print(classification_report(y_test, tree\"",
+    "msg": "4 lines of div.ui.ui-panel fade out under its edge (\"print(classification_r\", \"print\", \"classification_report\"): drawn at a fraction of #a09e9c on #0c0b0b, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#faq \"Questions\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 107); 60 words a screen across the page (357 words in 6 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.hero-text.hero-split > div.hero-copy.plate-hero__text > div.btn-row > a.btn.btn--secondary \"See what we build\"",
+    "msg": "the button \"See what we build\" (#1a1919) stands only 1.12:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "split-align",
+    "where": "main#top > section.hero.hero--plate > div.wrap > div.hero-text.hero-split \"AI, machine learning and data science We\"",
+    "msg": "the splits sit two ways: 1 to the middle of the taller side (\"AI, machine learning a\"); 1 to the top of the taller side (\"How a data project run\")",
+    "fix": "set every split one way: the text to the top of its visual, or every one centred on it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"start a project\"",
+    "msg": "\"start a project\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#faq \"QuestionsWhat people ask before they sta\"",
+    "msg": "the content fills 51.9% of the section's height (468 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"Read and clean the dataWe count gaps, du\"",
+    "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Train and compare modelsEvery mo\", \"Write the data reportYou get the\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-panel > pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(11) \"knn_clf = KNeighborsClassifier()\"",
+    "msg": "cut 6px at the bottom by the overflow of section#projects > div.wrap > div.ui.app > div.app__pane.app__pane--open: a fragment run out through its panel's edge (and 1 more like it: \"KNeighborsClassifier\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "figure.mo-pc__visual.mo-pc__visual--lit > div.pc-win > div.pc-win__bar > span:nth-of-type(2) \"df['Origin_Location'].value_counts()\"",
+    "msg": "cut 60px at the right by the overflow of li.mo-pc__step:nth-of-type(1) > figure.mo-pc__visual.mo-pc__visual--lit > div.pc-win > div.pc-win__bar (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "figure.mo-pc__visual.mo-pc__visual--lit > div.pc-win > pre.pc-win__code > code \"cross_val_score(forest_reg, X_train, y_t\"",
+    "msg": "cut 82px at the right by the overflow of ol.mo-pc__steps > li.mo-pc__step:nth-of-type(2) > figure.mo-pc__visual.mo-pc__visual--lit > div.pc-win (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.pc-win > pre.pc-win__code > code > span.n:nth-of-type(3) \"'neg_mean_squared_error'\"",
+    "msg": "cut 59px at the right by the overflow of li.mo-pc__step:nth-of-type(2) > figure.mo-pc__visual.mo-pc__visual--lit > div.pc-win > pre.pc-win__code (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "main#top > section.hero.hero--plate \"AI, machine learning and data science\"",
+    "msg": "pictures, effects and mocks cover 18% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#build \"What we build with your data\"",
+    "msg": "pictures, effects and mocks cover 21% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#build \"What we build with your data\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui.ui-panel > pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(10) \"tree_clf = DecisionTreeClassifier()\"",
+    "msg": "2 lines of div.ui.ui-panel fade out under its edge (\"tree_clf = DecisionTre\", \"DecisionTreeClassifier\"): drawn at a fraction of #a09e9c on #0c0b0b, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x1",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"7 / 97.1% / 6,880\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 101,
+   "layout": 3
+  }
+ },
+ "open": [],
+ "waived": [],
+ "warnCount": 29,
+ "at": "2026-12-01T11:44:26.331Z"
+}

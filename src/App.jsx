@@ -1,25 +1,30 @@
-import About from './Components/About/About'
-import Contact from './Components/Contact/Contact'
-import Home from './Components/Home/Home'
-import Navbar from './Components/Navbar/Navbar'
-import OurProjects from './Components/OurProjects/OurProjects'
-import Services from './Components/Services/Services'
-import Testimonials from './Components/Testimonials/Testimonials'
+import Nav from './components/Nav.jsx'
+import Closing from './components/Closing.jsx'
+import Home from './pages/Home.jsx'
+import ServicePage from './pages/ServicePage.jsx'
+import AiData from './pages/AiData.jsx'
+import About from './pages/About.jsx'
+import Contact from './pages/Contact.jsx'
+import { SOFTWARE, HARDWARE, APPS } from './pages/services.js'
 
-function App() {
-
-
-  return (
-    <div>
-      <Navbar></Navbar>
-      <Home id="home"></Home>
-      {/*<About></About>*/}
-      <Services></Services>
-      <Testimonials ></Testimonials>
-      <OurProjects></OurProjects>
-      <Contact></Contact>
-    </div>
-  )
+const PAGES = {
+  home: () => <Home />,
+  'custom-software': () => <ServicePage s={SOFTWARE} />,
+  hardware: () => <ServicePage s={HARDWARE} />,
+  apps: () => <ServicePage s={APPS} />,
+  'ai-data': () => <AiData />,
+  about: () => <About />,
+  contact: () => <Contact />,
 }
 
-export default App
+// one page of the site: the nav, the page's sections in main, the footer (no close row on the contact page)
+export default function App({ page = 'home' }) {
+  const Page = PAGES[page] || PAGES.home
+  return (
+    <>
+      <Nav page={page} />
+      <main id="top"><Page /></main>
+      <Closing call={page === 'contact' ? 'linkedin' : 'main'} />
+    </>
+  )
+}
