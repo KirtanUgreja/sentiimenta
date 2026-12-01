@@ -6,10 +6,10 @@ export function startThemeToggle() {
   const sync = () => {
     const light = root.dataset.theme === 'light'
     root.dataset.tone = light ? 'light' : 'dark' // the kit's footer rule reads it; system.js only sets it at load
-    for (const b of document.querySelectorAll('[data-theme-toggle]')) b.setAttribute('aria-pressed', String(light))
+    for (const b of document.querySelectorAll('[data-theme-switch]')) b.setAttribute('aria-pressed', String(light))
   }
   document.addEventListener('click', e => {
-    if (!e.target.closest('[data-theme-toggle]')) return
+    if (!e.target.closest('[data-theme-switch]')) return
     root.classList.add('theme-fade')
     if (root.dataset.theme === 'light') delete root.dataset.theme
     else root.dataset.theme = 'light'
