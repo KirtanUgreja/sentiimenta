@@ -23,7 +23,7 @@ for (const p of PAGES) {
 }
 // Hairline: the kernel and the host as they are; each figure wrapped in its own function, since a figure
 // file declares its names at the top level and a page may hold several figures
-export const FIGURES = ['stack', 'cabinet', 'forklift', 'phone', 'fit']
+export const FIGURES = ['stack', 'cabinet', 'forklift', 'phone', 'fit', 'orbit']
 await mkdir('public/assets/hairline', { recursive: true })
 await copyFile('hairline/kernel.js', 'public/assets/hairline/kernel.js')
 await copyFile('hairline/host.js', 'public/assets/hairline/host.js')

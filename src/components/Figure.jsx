@@ -18,6 +18,10 @@ const FIGURES = {
     title: 'Field staff app · 15 screens', rest: 'Point at an app',
     label: 'A line drawing of a phone lying flat with fifteen app tiles on its screen. The tiles near the pointer rise from the glass.',
   },
+  orbit: {
+    rest: 'Point left or right',
+    label: 'A line drawing of a turntable: a hub in the middle and one block per project round it, each shaped after the project. Moving the pointer sideways turns the table, and the project that comes to the front lifts and is named.',
+  },
   fit: {
     title: '>>> model.fit(readings)', rest: 'Point left or right',
     label: 'A line drawing of thirty data readings with a model surface fitted through them. Moving the pointer sideways tilts the model, and the readings it fits light up.',
@@ -45,10 +49,10 @@ export function Figure({ name, className = '', play = true }) {
 }
 
 // a framed drawing: a bar with its title and the live read-out over the stage
-export function Plate({ name, className = '', title, foot, spot }) {
+export function Plate({ name, className = '', title, foot, spot, names }) {
   const f = FIGURES[name]
   return (
-    <div className={`hl hl-plate ${className}`} data-hl-slot={name} data-hl-play=""
+    <div className={`hl hl-plate ${className}`} data-hl-slot={name} data-hl-play="" data-hl-names={names}
       {...(spot ? { 'data-moment': 'cursor-spotlight', 'data-moment-opts': '{"rest": [0.62, 0.42], "radius": 380}' } : {})}>
       <div className="hl-plate__bar">
         <span className="hl-plate__title">{title || f.title}</span>

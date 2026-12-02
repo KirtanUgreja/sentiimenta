@@ -1,68 +1,81 @@
-// Our customers: one entry per customer, in the order the page shows them. The cards, the project list in the
-// hero and the counts all come from this list.
+// Our customers: one entry per project, in the order the page shows them. The rows, the turntable in the hero
+// (hairline/orbit.js) and the counts all come from this list.
 //
-//   name      the customer's name as they write it
+//   name      the project, or the customer's name as they write it once you can name them
+//   customer  optional: who it was for, e.g. 'Acme Foods' (left out, the row shows the project alone)
 //   logo      optional: a file in public/img/customers/, e.g. '/img/customers/acme.svg' (initials show without one)
-//   industry  e.g. 'Manufacturing'
-//   place     city or state, and country, e.g. 'Vadodara, India'
-//   country   used for the count of countries, e.g. 'India'
-//   year      the year the project went live
+//   category  the kind of work, e.g. 'Web development'
+//   industry  e.g. 'Healthcare'
+//   place     optional: city or state, and country, e.g. 'Vadodara, India'
+//   year      optional: the year it went live
 //   services  what we provided, as service ids: 'custom-software', 'hardware', 'apps', 'ai-data'
-//   built     one sentence: what we built for them
-//   details   two to four short lines: the parts of it
+//   built     one sentence: what we built
+//   details   up to four short lines: the parts of it (none when the sentence says it all)
+//   shape     its block on the hero's turntable: 'shop', 'phone', 'tower', 'dashboard', 'clinic' or 'book'
 //   quote     optional: { text, who, role } in the customer's own words, with their permission
-//   sample    true on a placeholder (they look like real entries on the page, so they must not stay). While every
-//             entry is a sample, the page is left out of the nav and footer (but for a DEMO=1 build) and asks search
-//             engines not to index it.
-//             Delete the samples once real customers are in.
+//   sample    true on a made-up placeholder: while every entry is one, the page stays out of the nav and footer (but
+//             for a DEMO=1 build) and asks search engines not to index it
+//
+// The six below are the projects the old site's Portfolio page lists (sentiimenta-ai.com/portfolio), in its
+// words. It names no customers, places or years, so neither do these: add them as you confirm them.
 export const CUSTOMERS = [
   {
-    name: 'Packaging plant',
-    industry: 'Manufacturing',
-    place: 'Gujarat, India',
-    country: 'India',
-    year: 2025,
-    services: ['custom-software', 'hardware'],
-    built: 'An ERP for orders, stock and production, with tablet apps on the forklifts in its warehouse.',
-    details: ['Inventory, production and dispatch modules', 'Forklift tablets that pick from live orders', 'Stores team trained on site'],
-    sample: true,
-  },
-  {
-    name: 'Freight carrier',
-    industry: 'Logistics',
-    place: 'Texas, United States',
-    country: 'United States',
-    year: 2025,
-    services: ['apps', 'ai-data'],
-    built: 'A driver app for the day’s trips, and a model that flags the trips likely to run late.',
-    details: ['Android app for drivers', 'Late-trip model trained on past trips', 'Dashboard for the dispatch desk'],
-    sample: true,
-  },
-  {
-    name: 'Clinic group',
-    industry: 'Healthcare',
-    place: 'Maharashtra, India',
-    country: 'India',
-    year: 2024,
-    services: ['apps'],
-    built: 'A booking app for patients and the admin panel the front desk runs it from.',
-    details: ['Android and iOS booking app', 'Admin panel for the front desk', 'Reminders by SMS and email'],
-    sample: true,
-  },
-  {
-    name: 'Electrical distributor',
+    name: 'E-commerce platform',
+    category: 'Web development',
     industry: 'Retail',
-    place: 'Tamil Nadu, India',
-    country: 'India',
-    year: 2024,
+    services: ['apps', 'custom-software'],
+    built: 'A full-featured e-commerce platform with inventory management and payment integration.',
+    details: ['Online shop', 'Inventory management', 'Payment integration'],
+    shape: 'shop',
+  },
+  {
+    name: 'Fitness tracking app',
+    category: 'Mobile development',
+    industry: 'Health and fitness',
+    services: ['apps'],
+    built: 'A cross-platform mobile app for tracking workouts and nutrition.',
+    details: ['Cross-platform mobile app', 'Workout tracking', 'Nutrition tracking'],
+    shape: 'phone',
+  },
+  {
+    name: 'Real estate portal',
+    category: 'Web application',
+    industry: 'Real estate',
+    services: ['apps'],
+    built: 'A real estate platform with property listings and agent management.',
+    details: ['Property listings', 'Agent management'],
+    shape: 'tower',
+  },
+  {
+    name: 'Business analytics dashboard',
+    category: 'Enterprise solution',
+    industry: 'Business intelligence',
+    services: ['custom-software', 'ai-data'],
+    built: 'A custom analytics dashboard for real-time business intelligence.',
+    details: ['Custom dashboard', 'Real-time business intelligence'],
+    shape: 'dashboard',
+  },
+  {
+    name: 'Healthcare management system',
+    category: 'Software development',
+    industry: 'Healthcare',
     services: ['custom-software'],
-    built: 'A CRM for the sales team, linked to the accounting software the office already used.',
-    details: ['Leads, quotes and follow-ups', 'Link to the accounting package', 'Weekly sales report for the owners'],
-    sample: true,
+    built: 'A healthcare management system for clinics.',
+    details: [],
+    shape: 'clinic',
+  },
+  {
+    name: 'Educational platform',
+    category: 'Web development',
+    industry: 'Education',
+    services: ['apps'],
+    built: 'An online learning platform with course management and video streaming.',
+    details: ['Online learning platform', 'Course management', 'Video streaming'],
+    shape: 'book',
   },
 ]
 
-// the page goes public (nav, footer, search engines) once one entry is a real customer
+// the page goes public (nav, footer, search engines) once one entry is not a sample
 export const CUSTOMERS_LIVE = CUSTOMERS.some(c => !c.sample)
 // a demo build (DEMO=1, set on the Render demo in render.yaml) links the page while it still holds samples; it
 // stays out of search engines until CUSTOMERS_LIVE
