@@ -166,7 +166,8 @@ function mount({ stage, svg, read }, value) {
     read.textContent = blocks[i].name;
     B.wake();
   }
-  const x0 = P(-RD, RD, 0)[0], x1 = P(RD, -RD, 0)[0];
+  // a stop per project across the stage's middle 80%, so the first and the last sit inside the plate
+  const x0 = 40, x1 = 360;
   function move(p) {
     const u = clamp((p[0] - x0) / (x1 - x0), 0, 1);
     pick(Math.round(u * (N - 1)));
