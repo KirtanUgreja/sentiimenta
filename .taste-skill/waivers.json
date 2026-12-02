@@ -17,7 +17,7 @@
   {
     "check": "no-visual",
     "target": "section#customers",
-    "reason": "Each project card carries its line icon, and the page's picture is the turntable figure in its hero; the company has no screenshots of these six projects yet, and drawing made-up screens of real client work would mislead."
+    "reason": "Each project card carries its line icon, and the page's picture is the turntable figure in its hero; the company has no screenshots of these projects yet, and drawing made-up screens of real client work would mislead."
   },
   {
     "check": "copy-headline",

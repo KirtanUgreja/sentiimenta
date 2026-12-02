@@ -1,12 +1,13 @@
 /**
  * Orbit: our projects on a turntable. A disc spins round a hub (the company), and on it stand one block per
- * project, each shaped after what it is: a shop, a phone, a tower of floors, a dashboard, a clinic, a book. A
+ * project, each shaped after what it is: a shop, a phone, a tower of floors, a dashboard, a clinic, a ledger, a
+ * solar panel, a factory, a crate, a tyre, a tiffin, a server, a capsule, a chip. A
  * spoke on the disc joins each one to the hub. The pointer's x turns the table on a spring, a stop per project;
  * the project that comes round to the front lifts on the 700ms curve, takes the bright edge and its spoke, and
  * the read-out names it. At rest the first project faces front. The slider is the table's turn, in projects.
  *
  * The projects come from the slot: data-hl-names='[["name", "shape"], ...]' (src/pages/customers.js), so the
- * page and the figure never disagree. Shapes: shop, phone, tower, dashboard, clinic, book.
+ * page and the figure never disagree. The more projects, the smaller the blocks' footprints, so they never touch.
  *
  * The pattern: scrub and pick, on a rotating frame. Every block is re-projected each frame from its angle, and
  * the blocks and the hub are re-ordered back to front by x + y, since the table's turn changes who covers whom.
@@ -17,7 +18,7 @@ const {
 } = HL;
 
 const RD = 100, DZ = 6, RO = 67, HR = 18, HH = 30, LIFT = 12, FRONT = Math.PI / 4;
-// each shape: footprint [along the rim, across it], height, corner radius
+// each shape: footprint [along the rim, across it], height, corner radius (a round footprint: radius = half of w)
 const SHAPES = {
   shop: [32, 24, 24, 3],
   phone: [18, 5.5, 42, 2.4],
@@ -25,7 +26,17 @@ const SHAPES = {
   dashboard: [38, 26, 7, 3],
   clinic: [28, 28, 21, 3],
   book: [32, 23, 12, 2],
+  solar: [36, 24, 4, 1.2],
+  factory: [34, 26, 18, 2],
+  crate: [26, 24, 20, 1.5],
+  tyre: [28, 28, 11, 0],
+  tiffin: [22, 22, 34, 0],
+  server: [22, 20, 40, 2],
+  capsule: [34, 15, 13, 7.5],
+  chip: [28, 28, 5, 2],
 };
+const ROUND = new Set(['tyre', 'tiffin']);
+const MAXW = 38;
 
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
@@ -34,6 +45,8 @@ function mount({ stage, svg, read }, value) {
   try { items = JSON.parse(slot?.dataset.hlNames || '[]'); } catch { items = []; }
   if (!items.length) items = [['project', 'shop']];
   const N = items.length, STEP = (Math.PI * 2) / N;
+  // footprints shrink once the rim is crowded, so neighbours keep a gap of 6
+  const FIT = Math.min(1, ((2 * Math.PI * RO) / N - 6) / MAXW);
 
   const C = Cam(45, 0.62, 1.46);
   const box = [];
@@ -63,10 +76,16 @@ function mount({ stage, svg, read }, value) {
 
   // a block: its shape in its own frame, a = along the rim, b = out from the hub
   const blocks = items.map(([name, shape], i) => {
-    const [w, d, h, r] = SHAPES[shape] || SHAPES.shop;
+    const [w0, d0, h, r0] = SHAPES[shape] || SHAPES.shop;
+    const w = w0 * FIT, d = d0 * FIT, r = Math.min(r0 * FIT, w / 2, d / 2);
     const b = { i, name, shape, w, d, h, g: mk('g', {}, stand), lift: tween(0), key: 0 };
-    b.ring = rrect(-w / 2, -d / 2, w / 2, d / 2, r, 5);
-    b.inner = rrect(-w / 2 + 1.3, -d / 2 + 1.3, w / 2 - 1.3, d / 2 - 1.3, Math.max(0.3, r - 1.3), 5);
+    if (ROUND.has(shape)) {
+      b.ring = circ(w / 2, 40);
+      b.inner = circ(w / 2 - 1.3, 40);
+    } else {
+      b.ring = rrect(-w / 2, -d / 2, w / 2, d / 2, r, 5);
+      b.inner = rrect(-w / 2 + 1.3, -d / 2 + 1.3, w / 2 - 1.3, d / 2 - 1.3, Math.max(0.3, r - 1.3), 5);
+    }
     b.body = solid(b.g);
     b.marks = mk('path', { class: 'nf lo' }, b.g);
     return b;
@@ -103,12 +122,35 @@ function mount({ stage, svg, read }, value) {
           return poly(ringAt(P, F.ring(rrect(a, -d / 2 + 4, a + (w - 10) / 4 - 2.5, -d / 2 + 4 + len, 0.6, 2)), z));
         }).join('');
       case 'clinic': { // a cross
-        const k = 3, m = 8;
+        const k = w * 0.1, m = w * 0.28;
         const pts = [[-k, -m], [k, -m], [k, -k], [m, -k], [m, k], [k, k], [k, m], [-k, m], [-k, k], [-m, k], [-m, -k], [-k, -k]];
         return poly(pts.map(([a, q]) => P(...F.to(a, q), z)));
       }
       case 'book': // the spine across the middle and lines of text on both pages
-        return L(0, -d / 2 + 2, 0, d / 2 - 2) + [-4, 0, 4].flatMap((q) => [L(-w / 2 + 4, q, -3, q), L(3, q, w / 2 - 4, q)]).join('');
+        return L(0, -d / 2 + 2, 0, d / 2 - 2) + [-0.2, 0, 0.2].flatMap((k) => [L(-w / 2 + 3, k * d, -2, k * d), L(2, k * d, w / 2 - 3, k * d)]).join('');
+      case 'solar': // the panel's cells: a grid on its face
+        return [-1 / 6, 1 / 6].map((k) => L(-w / 2 + 1.5, k * d, w / 2 - 1.5, k * d)).join('')
+          + [-0.25, 0, 0.25].map((k) => L(k * w, -d / 2 + 1.5, k * w, d / 2 - 1.5)).join('');
+      case 'factory': // a saw-tooth roof: three ridges across it, and a chimney's lid at the back corner
+        return [-0.25, 0, 0.25].map((k) => L(k * w, -d / 2 + 2, k * w, d / 2 - 2)).join('')
+          + poly(ringAt(P, F.ring(rrect(w / 2 - 7, -d / 2 + 2, w / 2 - 2, -d / 2 + 7, 1, 2)), z));
+      case 'crate': // the lid's boards and a cross brace
+        return L(-w / 2 + 2, 0, w / 2 - 2, 0) + L(-w / 2 + 2, -d / 2 + 2, w / 2 - 2, d / 2 - 2);
+      case 'tyre': // the rim inside the tread, and its hub
+        return poly(ringAt(P, F.ring(circ(w * 0.3, 32)), z)) + poly(ringAt(P, F.ring(circ(w * 0.12, 20)), z));
+      case 'tiffin': { // a tiffin carrier: a seam between each tin, and the handle's lid
+        const vis = run(F.ring(b.ring), front);
+        return [1 / 3, 2 / 3].map((k) => open(ringAt(P, vis, z - b.h * k))).join('') + L(-w / 2 + 3, 0, w / 2 - 3, 0);
+      }
+      case 'server': { // a rack: a seam per unit, on the faces the camera sees
+        const vis = run(F.ring(b.ring), front);
+        return [0.2, 0.4, 0.6, 0.8].map((k) => open(ringAt(P, vis, z - b.h * k))).join('');
+      }
+      case 'capsule': // the seam round the middle of the pill
+        return L(0, -d / 2 + 1, 0, d / 2 - 1);
+      case 'chip': // the die in the middle and its pins round the edge
+        return poly(ringAt(P, F.ring(rrect(-w * 0.22, -d * 0.22, w * 0.22, d * 0.22, 0.6, 2)), z))
+          + [-0.25, 0, 0.25].flatMap((k) => [L(k * w, -d / 2 + 1, k * w, -d * 0.3), L(k * w, d * 0.3, k * w, d / 2 - 1)]).join('');
       default:
         return '';
     }
@@ -188,7 +230,7 @@ hairline({
   name: 'orbit',
   means: 'Our projects on a turntable round the company: the pointer turns the table, and the project at the front lifts.',
   rules: [1, 2, 8, 9],
-  range: [0, 0, 5],
+  range: [0, 0, 13],
   tour: [[300, 160], [200, 160], [110, 160], [250, 160], null],
   mount,
 });

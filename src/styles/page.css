@@ -116,6 +116,9 @@
 .stack-hero .hero-facts dd, .cust-hero .hero-facts dd { font: var(--display-weight) var(--t-stat)/1.1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .stack-hero .hero-facts dt, .cust-hero .hero-facts dt { order: 2; }
 .stack-hero .hero-facts > div, .cust-hero .hero-facts > div { display: flex; flex-direction: column; gap: var(--s-1); }
+/* the figures sit at the foot of the words (margin-top: auto); on a short screen that margin runs out, so keep a
+   gap of their own under the buttons */
+.cust-hero .hero-facts { padding-top: var(--s-7); }
 /* the figure: centred in the full-height column, large enough to meet the words' top and the figures' foot */
 .stack-hero__art > .hl { --hl-zoom: 1.5; }
 
@@ -295,10 +298,33 @@ footer.closing.closing--links > .wrap { height: auto; }
 /* ---------- customers page: one row per customer (src/pages/customers.js) ---------- */
 .hl-plate[data-hl-slot="orbit"] { --hl-zoom: 1.12; }
 .cust__list { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); }
-.cust { display: flex; flex-direction: column; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--line); }
-.cust__id { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: var(--s-4); margin-bottom: var(--s-1); }
+.cust { padding-top: var(--s-4); border-top: 1px solid var(--line); }
+/* the list grows with its cards: on a short screen (a laptop browser) fourteen cards outrun two screens, and a fixed
+   height would lay the last ones under the closing block */
+main > section#customers { height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); }
+/* a card is a <details>: open on a desktop whatever its state, folded to its name on a phone until tapped */
+.cust__fold::details-content { display: flex; flex-direction: column; gap: var(--s-2); }
+.cust__fold > summary { list-style: none; }
+.cust__fold > summary::-webkit-details-marker { display: none; }
+@media (min-width: 640px) {
+  .cust__fold::details-content { content-visibility: visible; }
+  .cust__fold > summary { cursor: default; margin-bottom: var(--s-3); }
+}
+@media (max-width: 639px) {
+  .cust { padding-top: var(--s-3); }
+  .cust__fold > summary { cursor: pointer; grid-template-columns: auto minmax(0, 1fr) 12px; margin-bottom: 0; }
+  .cust__fold > summary::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+  .cust__fold[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+  .cust__fold[open] > summary { margin-bottom: var(--s-2); }
+}
+.cust__id { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s-4); margin-bottom: var(--s-1); }
 .cust__mark { width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--r-md); background: var(--card); border: 1px solid var(--line-strong); color: var(--accent); }
-.cust__mark img { width: 32px; height: 32px; object-fit: contain; }
+.cust__mark:has(img) { width: auto; min-width: 48px; padding: 0 var(--s-2); background: #fff; }
+.cust__mark img { height: 28px; width: auto; max-width: 96px; object-fit: contain; }
+/* the logo row: the customers who have given us their logo, on white tiles so any logo reads in light and dark */
+.cust-logos { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.cust-logos li { height: 72px; padding: 0 var(--s-5); display: grid; place-items: center; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line-strong); }
+.cust-logos img { height: 36px; width: auto; max-width: 160px; object-fit: contain; }
 .cust__name { margin: 0; font: 500 var(--t-lead)/1.3 var(--font-text); }
 .cust__meta { margin: 2px 0 0; font-size: var(--t-small); color: var(--muted); }
 .cust__built { margin: 0; }
@@ -310,6 +336,12 @@ footer.closing.closing--links > .wrap { height: auto; }
 .cust__tags a { display: inline-flex; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: var(--t-small); font-weight: 500;
   white-space: nowrap; transition: border-color 200ms ease, color 200ms ease; }
 .cust__tags a:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 639px) {
+  .cust__tags a { min-height: 44px; align-items: center; }
+}
 @media (max-width: 1023px) {
   .cust__list { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* the office, under the footer's lede */
+.footer__address { font-style: normal; font-size: var(--t-small); line-height: 1.6; color: var(--muted); }

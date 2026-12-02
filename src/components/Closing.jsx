@@ -31,7 +31,8 @@ export default function Closing({ call = 'main' }) {
           <div className="grid">
             <div className="span-4 stack-4">
               <Logo lazy />
-              <p className="footer__lede">Custom software, apps for your hardware, mobile and web apps and AI, built end to end in Vadodara, India.</p>
+              <p className="footer__lede">Custom software, apps for your hardware, mobile and web apps and AI, built end to end.</p>
+              <address className="footer__address">910 Signet Hub, Akshar Chowk,<br />Vadodara, Gujarat, India</address>
             </div>
             <div className="span-3 start-6 footer__col">
               <h3>Services</h3>
