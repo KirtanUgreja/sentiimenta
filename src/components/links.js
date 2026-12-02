@@ -15,3 +15,10 @@ export const SOCIAL = [
   ['instagram', 'Instagram'],
   ['facebook', 'Facebook'],
 ]
+
+// the company's headline figures, as sentiimenta-ai.com states them: [figure, what it counts]
+export const FIGURES = [
+  ['100+', 'AI solutions deployed'],
+  ['50+', 'D2C partners'],
+  ['95%', 'Efficiency increase'],
+]

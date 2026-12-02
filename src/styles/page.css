@@ -112,22 +112,12 @@
 /* ---------- home hero: the words, a legend of the four layers lit from the figure's read-out, the Stack ---------- */
 .stack-hero__art { display: grid; }
 .stack-hero__art > .hl { height: 100%; }
-.stack-legend { list-style: none; margin: var(--s-7) 0 0; padding: 0; border-top: 1px solid var(--line); max-width: 26rem; }
-.stack-legend li { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: 9px 0; border-bottom: 1px solid var(--line);
-  color: var(--muted); font-size: var(--t-small); transition: color 260ms cubic-bezier(.5, 0, .1, 1); }
-.stack-legend__n { font: 500 13px/1.6 var(--font-mono); }
-.stack-hero:not(:has([data-hl-active]:not([data-hl-active="rest"]))) li[data-k="app"],
-.stack-hero:has([data-hl-active="app"]) li[data-k="app"],
-.stack-hero:has([data-hl-active="erp"]) li[data-k="erp"],
-.stack-hero:has([data-hl-active="ai model"]) li[data-k="ai model"],
-.stack-hero:has([data-hl-active="data"]) li[data-k="data"] { color: var(--ink); }
-.stack-hero:not(:has([data-hl-active]:not([data-hl-active="rest"]))) li[data-k="app"] .stack-legend__n,
-.stack-hero:has([data-hl-active="app"]) li[data-k="app"] .stack-legend__n,
-.stack-hero:has([data-hl-active="erp"]) li[data-k="erp"] .stack-legend__n,
-.stack-hero:has([data-hl-active="ai model"]) li[data-k="ai model"] .stack-legend__n,
-.stack-hero:has([data-hl-active="data"]) li[data-k="data"] .stack-legend__n { color: var(--accent); }
-@media (min-width: 1024px) { .stack-hero .stack-legend { margin-top: auto; } }
-@media (max-width: 1023px) { .stack-legend { display: none; } }
+/* the figures at the foot of the words: set large, as the kit's hero-facts keep them small */
+.stack-hero .hero-facts dd { font: var(--display-weight) var(--t-stat)/1.1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stack-hero .hero-facts dt { order: 2; }
+.stack-hero .hero-facts > div { display: flex; flex-direction: column; gap: var(--s-1); }
+/* the figure: centred in the full-height column, large enough to meet the words' top and the figures' foot */
+.stack-hero__art > .hl { --hl-zoom: 1.5; }
 
 /* ---------- service heroes: words beside a plate ('right', 'left') or under a headline across ('banner') ---------- */
 @media (min-width: 1024px) {

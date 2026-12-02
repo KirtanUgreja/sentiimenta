@@ -1,12 +1,12 @@
 import { Arrow } from './shared.jsx'
 import { MAIN_ACTION, MAIN_HREF } from './links.js'
 import { Figure } from './Figure.jsx'
+import { FIGURES } from './links.js'
 
-// The home hero: the words on the left, and on the right the Stack figure (hairline/stack.js) floating on the
-// page's own ground: one system in four layers, data, an AI model, the ERP and the app, which the pointer
-// (or its tour, on a phone) spreads and picks. The legend under the words lights the layer picked, from
-// the figure's read-out (the slot's data-hl-active).
-const LAYERS = [['app', 'The app your team taps'], ['erp', 'The ERP that runs the work'], ['ai model', 'The AI model that predicts'], ['data', 'The data under it all']]
+// The home hero: the words on the left with the company's three figures at the foot of the column (the kit's
+// hero-facts), and on the right the Stack figure (hairline/stack.js) floating on the page's own ground, centred in
+// the full-height column: one system in four layers, data, an AI model, the ERP and the app, which the pointer
+// (or its tour, on a phone) spreads and picks.
 
 export default function Hero() {
   return (
@@ -23,11 +23,7 @@ export default function Hero() {
               <a className="btn btn--primary" href={MAIN_HREF}>{MAIN_ACTION}<Arrow /></a>
               <a className="btn btn--secondary" href="#services">See what we build</a>
             </div>
-            <ol className="stack-legend" aria-label="The four layers we build">
-              {LAYERS.map(([k, text], i) => (
-                <li key={k} data-k={k}><span className="stack-legend__n">{String(4 - i).padStart(2, '0')}</span>{text}</li>
-              ))}
-            </ol>
+            <HeroFacts />
           </div>
           <div className="hero-visual span-6 start-7 stack-hero__art">
             <Figure name="stack" className="hl--float" />
@@ -35,5 +31,14 @@ export default function Hero() {
         </div>
       </div>
     </section>
+  )
+}
+
+// the company's own figures (FIGURES in links.js), as the kit's hero-facts row
+export function HeroFacts() {
+  return (
+    <dl className="hero-facts">
+      {FIGURES.map(([n, label]) => <div key={label}><dt>{label}</dt><dd>{n}</dd></div>)}
+    </dl>
   )
 }
