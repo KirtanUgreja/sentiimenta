@@ -6,8 +6,8 @@ import { SocialIcon } from './SocialIcons.jsx'
 // footer.closing: row 1 the close (an h2 and the main button; on the contact page, which is the form itself,
 // the other way to reach us), row 2 the dark directory: the name and what the company does, three link columns, legal.
 const CALLS = {
-  main: { h2: 'Start a project with Sentllmenta AI', lead: 'Tell us what you need built. We reply to every brief by email.', href: MAIN_HREF, label: MAIN_ACTION },
-  linkedin: { h2: 'Prefer to message us?', lead: 'Write to Sentllmenta AI on LinkedIn instead of the form.', href: SOCIALS.linkedin, label: 'Message us on LinkedIn' },
+  main: { h2: 'Start a project with Sentiment AI', lead: 'Tell us what you need built. We reply to every brief by email.', href: MAIN_HREF, label: MAIN_ACTION },
+  linkedin: { h2: 'Prefer to message us?', lead: 'Write to Sentiment AI on LinkedIn instead of the form.', href: SOCIALS.linkedin, label: 'Message us on LinkedIn' },
 }
 export default function Closing({ call = 'main' }) {
   const c = CALLS[call]
@@ -46,7 +46,7 @@ export default function Closing({ call = 'main' }) {
             </div>
           </div>
           <div className="footer__legal">
-            <span>&copy; 2026 Sentllmenta AI</span>
+            <span>&copy; 2026 Sentiment AI</span>
             <span className="credits">Product names and logos are trademarks of their owners</span>
           </div>
         </div>

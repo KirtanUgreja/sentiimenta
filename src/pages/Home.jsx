@@ -22,8 +22,8 @@ const STEPS = [
 
 const FAQ = [
   ['Do you publish prices?', 'No. Every project gets its own quote, and you have it before any work starts.'],
-  ['Can one team build the ERP, the apps and the AI model?', 'Yes. That is the point of Sentllmenta AI: one team plans and builds every part, so the parts fit together.'],
-  ['Where is Sentllmenta AI based?', 'Vadodara, India. We already work with clients in the United States and take projects from other countries too.'],
+  ['Can one team build the ERP, the apps and the AI model?', 'Yes. That is the point of Sentiment AI: one team plans and builds every part, so the parts fit together.'],
+  ['Where is Sentiment AI based?', 'Vadodara, India. We already work with clients in the United States and take projects from other countries too.'],
   ['What goes in a project brief?', 'What you need built, who will use it, what you use today and any date you are working to.'],
 ]
 

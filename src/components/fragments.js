@@ -1,4 +1,4 @@
-// Kit fragments (assets/ui/<name>/fragment.html) rewritten to Sentllmenta AI's own work. Every name and
+// Kit fragments (assets/ui/<name>/fragment.html) rewritten to Sentiment AI's own work. Every name and
 // number comes from the public notebooks and data in github.com/itechdp/InferUSA-Data.
 
 const SEARCH = `<span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>`

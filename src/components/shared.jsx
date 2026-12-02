@@ -13,7 +13,7 @@ export function Logo({ lazy = false }) {
   return (
     <a className="nav__logo" href="/">
       <img src="/img/sentllmenta-mark.png" alt="" width="24" height="24" loading={lazy ? 'lazy' : undefined} />
-      <span className="nav__name">Sentllmenta AI</span>
+      <span className="nav__name">Sentiment AI</span>
     </a>
   )
 }

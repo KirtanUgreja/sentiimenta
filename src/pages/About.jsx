@@ -34,7 +34,7 @@ export default function About() {
             <div className="hero-copy about-hero__text">
               <h1 id="hero-h">Software and AI, built in Vadodara</h1>
               <p className="hero__lead">
-                Sentllmenta AI builds custom software, apps for your hardware, mobile and web apps and AI for companies,
+                Sentiment AI builds custom software, apps for your hardware, mobile and web apps and AI for companies,
                 and already works with clients in the United States.
               </p>
               <div className="btn-row">

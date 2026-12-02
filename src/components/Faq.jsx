@@ -30,10 +30,10 @@ export default function Faq({ items, lead = 'What people ask before they start a
 // the company's three profiles as icons (the FAQ and the contact page)
 export function Socials() {
   return (
-    <ul className="socials-row" aria-label="Sentllmenta AI elsewhere">
+    <ul className="socials-row" aria-label="Sentiment AI elsewhere">
       {SOCIAL.map(([id, name]) => (
         <li key={id}>
-          <a className={`social-tile social-tile--${id}`} href={SOCIALS[id]} aria-label={`Sentllmenta AI on ${name}`}>
+          <a className={`social-tile social-tile--${id}`} href={SOCIALS[id]} aria-label={`Sentiment AI on ${name}`}>
             <SocialIcon name={id} size={24} />
           </a>
         </li>
