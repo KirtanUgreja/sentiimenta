@@ -5,6 +5,7 @@ import ServicePage from './pages/ServicePage.jsx'
 import AiData from './pages/AiData.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
+import Customers from './pages/Customers.jsx'
 import { SOFTWARE, HARDWARE, APPS } from './pages/services.js'
 
 const PAGES = {
@@ -13,6 +14,7 @@ const PAGES = {
   hardware: () => <ServicePage s={HARDWARE} />,
   apps: () => <ServicePage s={APPS} />,
   'ai-data': () => <AiData />,
+  customers: () => <Customers />,
   about: () => <About />,
   contact: () => <Contact />,
 }

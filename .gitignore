@@ -37,6 +37,7 @@ dist-ssr
 /apps/
 /ai-data/
 /about/
+/customers/
 /contact/
 
 # copied from hairline/ by scripts/make-html.mjs

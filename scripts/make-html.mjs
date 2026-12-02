@@ -17,6 +17,7 @@ for (const p of PAGES) {
     .replaceAll('%DESC%', esc(p.description))
     .replaceAll('%PAGE%', p.id)
     .replace('%PRELOAD%', preload)
+    .replace('%ROBOTS%', p.noindex ? '<meta name="robots" content="noindex">' : '')
   await mkdir(dirname(p.file), { recursive: true })
   await writeFile(p.file, html)
 }

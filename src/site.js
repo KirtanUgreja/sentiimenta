@@ -1,5 +1,8 @@
 // The site's pages: one HTML file each (scripts/make-html.mjs writes them from page.template.html),
-// prerendered at build (scripts/prerender.mjs). `moments` lists the scroll moments a page mounts.
+// prerendered at build (scripts/prerender.mjs). `moments` lists the scroll moments a page mounts; `noindex` keeps a
+// page out of search engines.
+import { CUSTOMERS_LIVE } from './pages/customers.js'
+
 export const PAGES = [
   {
     id: 'home', path: '/', file: 'index.html',
@@ -30,6 +33,13 @@ export const PAGES = [
     title: 'AI, machine learning and data science | Sentiment AI',
     description: 'Machine learning models, data analysis and LLM tools built in Python, with seven past projects open to read on GitHub.',
     moments: ['pinned-chapters'],
+  },
+  {
+    id: 'customers', path: '/customers/', file: 'customers/index.html',
+    title: 'Our customers | Sentiment AI',
+    description: 'The companies Sentiment AI has built software, apps for hardware, mobile apps and AI for, and what each one got.',
+    moments: ['counter-rolls'],
+    noindex: !CUSTOMERS_LIVE,
   },
   {
     id: 'about', path: '/about/', file: 'about/index.html',
