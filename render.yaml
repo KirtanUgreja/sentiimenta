@@ -1,10 +1,10 @@
 # Render Blueprint: the site as a free static site. Render runs the build and serves dist/
-# (every page is prerendered HTML, so no server is needed). This is the demo: it builds the top of the PR stack.
+# (every page is prerendered HTML, so no server is needed). This is the demo.
 services:
   - type: web
     name: sentllmenta-site
     runtime: static
-    branch: customers
+    branch: redesign
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
