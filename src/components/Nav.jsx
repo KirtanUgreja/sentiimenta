@@ -1,12 +1,12 @@
 import { Logo } from './shared.jsx'
 import { MAIN_ACTION, MAIN_HREF } from './links.js'
 import { SERVICES } from '../site.js'
-import { CUSTOMERS_LIVE } from '../pages/customers.js'
+import { CUSTOMERS_LINKED } from '../pages/customers.js'
 
 // nav-centre: the logo on the left line, the four services and About on the page axis, the main action
 // on the right line, after the light/dark switch (src/theme.js). The current page is marked with aria-current.
 export default function Nav({ page }) {
-  const links = [...SERVICES.map(s => [s.id, s.path, s.short]), ...(CUSTOMERS_LIVE ? [['customers', '/customers/', 'Customers']] : []), ['about', '/about/', 'About']]
+  const links = [...SERVICES.map(s => [s.id, s.path, s.short]), ...(CUSTOMERS_LINKED ? [['customers', '/customers/', 'Customers']] : []), ['about', '/about/', 'About']]
   return (
     <header className="nav nav--centre">
       <div className="wrap nav__bar">

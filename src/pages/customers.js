@@ -12,7 +12,8 @@
 //   details   two to four short lines: the parts of it
 //   quote     optional: { text, who, role } in the customer's own words, with their permission
 //   sample    true on a placeholder (they look like real entries on the page, so they must not stay). While every
-//             entry is a sample, the page is left out of the nav and footer and asks search engines not to index it.
+//             entry is a sample, the page is left out of the nav and footer (but for a DEMO=1 build) and asks search
+//             engines not to index it.
 //             Delete the samples once real customers are in.
 export const CUSTOMERS = [
   {
@@ -63,3 +64,7 @@ export const CUSTOMERS = [
 
 // the page goes public (nav, footer, search engines) once one entry is a real customer
 export const CUSTOMERS_LIVE = CUSTOMERS.some(c => !c.sample)
+// a demo build (DEMO=1, set on the Render demo in render.yaml) links the page while it still holds samples; it
+// stays out of search engines until CUSTOMERS_LIVE
+const DEMO = globalThis.process?.env?.DEMO === '1'
+export const CUSTOMERS_LINKED = CUSTOMERS_LIVE || DEMO

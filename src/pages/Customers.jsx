@@ -1,11 +1,12 @@
 import { Arrow, Html } from '../components/shared.jsx'
-import { MAIN_ACTION, MAIN_HREF } from '../components/links.js'
+import { MAIN_ACTION, MAIN_HREF, FIGURES } from '../components/links.js'
 import { productWindow } from '../components/mocks.js'
 import { SERVICES } from '../site.js'
 import { CUSTOMERS } from './customers.js'
 
 // Our customers: who we have worked with and what each one got. Everything comes from ./customers.js: the hero's
-// project list (the kit's window fragment), the counts (counter-rolls, the dealt moment) and one row per customer.
+// project list (the kit's window fragment) and one row per customer. The company's figures (FIGURES, links.js)
+// roll in beside the heading (counter-rolls, the dealt moment).
 const SERVICE = Object.fromEntries(SERVICES.map(s => [s.id, s]))
 const initials = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('')
 const uniq = list => [...new Set(list)]
@@ -24,11 +25,6 @@ const WIN = {
   rows: CUSTOMERS.map((c, i) => [initials(c.name), (i % 5) + 1, c.name, c.services.map(id => SERVICE[id].short).join(' + '), c.industry, String(c.year)]),
 }
 
-const STATS = [
-  [CUSTOMERS.length, CUSTOMERS.length === 1 ? 'customer' : 'customers'],
-  [industries.length, industries.length === 1 ? 'industry' : 'industries'],
-  [countries.length, countries.length === 1 ? 'country' : 'countries'],
-]
 
 // one row per customer: who they are | what we built and the services it took
 function CustomerRow({ c }) {
@@ -92,8 +88,8 @@ export default function Customers() {
           <div className="grid grid--top cust__head-row">
             <h2 id="customers-h" className="span-5">Our customers and their projects</h2>
             <div className="span-6 start-7 grid cust__stats" data-moment="counter-rolls">
-              {STATS.map(([n, label]) => (
-                <div className="span-2" key={label}><p className="t-stat">{n}</p><p className="t-small muted">{label}</p></div>
+              {FIGURES.map(([n, label]) => (
+                <div key={label}><p className="t-stat">{n}</p><p className="t-small muted">{label}</p></div>
               ))}
             </div>
           </div>

@@ -1,7 +1,7 @@
 import { Arrow, Logo } from './shared.jsx'
 import { MAIN_ACTION, MAIN_HREF, GITHUB_REPO, SOCIALS, SOCIAL } from './links.js'
 import { SERVICES } from '../site.js'
-import { CUSTOMERS_LIVE } from '../pages/customers.js'
+import { CUSTOMERS_LINKED } from '../pages/customers.js'
 import { SocialIcon } from './SocialIcons.jsx'
 
 // footer.closing: row 1 the close (an h2 and the main button; on the contact page, which is the form itself,
@@ -39,7 +39,7 @@ export default function Closing({ call = 'main' }) {
             </div>
             <div className="span-2 footer__col">
               <h3>Company</h3>
-              <ul><li><a href="/about/">About</a></li>{CUSTOMERS_LIVE && <li><a href="/customers/">Customers</a></li>}<li><a href={MAIN_HREF}>Contact</a></li><li><a href={GITHUB_REPO}>GitHub</a></li></ul>
+              <ul><li><a href="/about/">About</a></li>{CUSTOMERS_LINKED && <li><a href="/customers/">Customers</a></li>}<li><a href={MAIN_HREF}>Contact</a></li><li><a href={GITHUB_REPO}>GitHub</a></li></ul>
             </div>
             <div className="span-2 footer__col">
               <h3>Follow</h3>
