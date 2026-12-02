@@ -1,15 +1,18 @@
 # Render Blueprint: the site as a free static site. Render runs the build and serves dist/
-# (every page is prerendered HTML, so no server is needed).
+# (every page is prerendered HTML, so no server is needed). This is the demo: it builds the top of the PR stack.
 services:
   - type: web
     name: sentllmenta-site
     runtime: static
-    branch: redesign
+    branch: customers
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
       - key: NODE_VERSION
         value: "22"
+      # the demo links the Our customers page while it still holds sample entries (src/pages/customers.js)
+      - key: DEMO
+        value: "1"
     headers:
       - path: /assets/*
         name: Cache-Control
